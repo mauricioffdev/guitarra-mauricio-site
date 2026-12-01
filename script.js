@@ -240,3 +240,97 @@ scrollToTopBtn.addEventListener('mouseleave', function() {
     this.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)';
 });
 
+// Portfolio highlight below the hero
+const heroSection = document.querySelector('.hero');
+if (heroSection) {
+    const portfolioHighlight = document.createElement('section');
+    portfolioHighlight.className = 'portfolio-highlight';
+    portfolioHighlight.setAttribute('aria-label', 'Portfólio e booking');
+    portfolioHighlight.innerHTML = `
+        <div class="portfolio-highlight__content">
+            <p>Conheça minha trajetória nos palcos, turnês internacionais e serviços de gravação:</p>
+            <a class="portfolio-highlight__cta" href="https://mauriciofilhoguitar.com.br/guitarist/" target="_blank" rel="noopener noreferrer">
+                Acessar Portfólio & Booking
+                <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </a>
+        </div>
+    `;
+    heroSection.insertAdjacentElement('afterend', portfolioHighlight);
+
+    const portfolioStyle = document.createElement('style');
+    portfolioStyle.textContent = `
+        .portfolio-highlight {
+            position: relative;
+            z-index: 1;
+            padding: 1.25rem 20px;
+            background: linear-gradient(110deg, #171717, #262626);
+            border-bottom: 1px solid rgba(255, 215, 0, 0.25);
+        }
+
+        .portfolio-highlight__content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            text-align: center;
+        }
+
+        .portfolio-highlight p {
+            margin: 0;
+            color: #f5f5f5;
+            font: 500 1rem/1.5 'Inter', sans-serif;
+        }
+
+        .portfolio-highlight__cta {
+            display: inline-flex;
+            flex: 0 0 auto;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            padding: 0.7rem 1.15rem;
+            border: 1px solid #ffd700;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            color: #171717;
+            font: 700 0.9rem/1.25 'Inter', sans-serif;
+            text-decoration: none;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .portfolio-highlight__cta:hover,
+        .portfolio-highlight__cta:focus-visible {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(255, 215, 0, 0.25);
+        }
+
+        .portfolio-highlight__cta:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 700px) {
+            .portfolio-highlight {
+                padding: 1.25rem 15px;
+            }
+
+            .portfolio-highlight__content {
+                flex-direction: column;
+                gap: 0.85rem;
+            }
+
+            .portfolio-highlight p {
+                max-width: 34rem;
+                font-size: 0.95rem;
+            }
+
+            .portfolio-highlight__cta {
+                width: 100%;
+                max-width: 320px;
+                min-height: 44px;
+            }
+        }
+    `;
+    document.head.appendChild(portfolioStyle);
+}
